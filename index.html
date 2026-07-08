@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YAPcliper BO Master</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="icon" type="image/png" href="https://fast.image.delivery/eefyidj.png">
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- ================= LOGIN ================= -->
+
+
+<div class="login-container" id="loginPage">
+
+
+<div class="login-box">
+
+
+<h1>
+YAP<span>cliper</span>
+</h1>
+
+
+<p>
+BO MASTER PANEL
+</p>
+
+
+
+<input 
+id="username"
+type="text"
+placeholder="Username">
+
+
+
+<input 
+id="password"
+type="password"
+placeholder="Password">
+
+
+
+<button onclick="login()">
+LOGIN
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ================= PANEL ================= -->
+
+
+<div class="panel" id="panelPage" style="display:none;">
+
+
+
+<!-- SIDEBAR -->
+
+
+<div class="sidebar">
+
+
+<h2>
+YAP<span>cliper</span>
+</h2>
+
+
+
+<ul>
+
+
+<li onclick="openPage('dashboard')">
+🏠 Dashboard
+</li>
+
+
+<li onclick="openPage('proses')">
+🎬 Proses Video
+</li>
+
+
+<li onclick="openPage('histori')">
+📜 Histori
+</li>
+
+
+<li onclick="openPage('akun')">
+📱 Akun Sosmed
+</li>
+
+
+<li onclick="openPage('pengaturan')">
+⚙ Pengaturan
+</li>
+
+
+<li onclick="logout()">
+🚪 Logout
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- CONTENT -->
+
+
+<div class="content">
+
+
+
+
+
+<!-- DASHBOARD -->
+
+
+<div id="dashboard" class="page">
+
+
+<h1>
+Dashboard
+</h1>
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<h3>
+Total Profit
+</h3>
+
+<h1 id="totalProfit">
+Rp 0
+</h1>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h3>
+Video Proses
+</h3>
+
+<h1 id="totalProses">
+0
+</h1>
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h3>
+Approve
+</h3>
+
+<h1 id="totalApprove">
+0
+</h1>
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h3>
+Reject
+</h3>
+
+<h1 id="totalReject">
+0
+</h1>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PROSES -->
+
+
+<div id="proses" class="page hide">
+
+
+<h1>
+Proses Video
+</h1>
+
+
+
+<div class="form-box">
+
+
+
+<input 
+id="videoUrl"
+placeholder="URL TikTok">
+
+
+
+<input 
+id="videoTitle"
+placeholder="Judul Video">
+
+
+
+<input 
+id="videoPrice"
+placeholder="Harga Video">
+
+
+
+<input 
+id="minClaim"
+placeholder="Minimal Klaim">
+
+
+
+<input 
+id="maxClaim"
+placeholder="Maksimal Klaim">
+
+
+
+
+
+<button onclick="addVideo()">
+
+Tambah Video
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<div id="videoList"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- HISTORI -->
+
+
+<div id="histori" class="page hide">
+
+
+<h1>
+Histori
+</h1>
+
+
+
+<div id="historyList"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- AKUN SOSMED -->
+
+
+<div id="akun" class="page hide">
+
+
+<h1>
+Akun Sosmed
+</h1>
+
+
+
+
+<div class="form-box">
+
+
+
+<input
+id="sosmedName"
+placeholder="Nama Akun">
+
+
+
+<input
+id="sosmedUsername"
+placeholder="Username">
+
+
+
+<select id="sosmedStatus">
+
+
+<option value="ON">
+🟢 ON
+</option>
+
+
+<option value="OFF">
+🔴 OFF
+</option>
+
+
+</select>
+
+
+
+
+
+<button onclick="addSosmed()">
+
+Tambah Akun
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>No</th>
+
+<th>Nama</th>
+
+<th>Username</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody id="sosmedList">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- PENGATURAN -->
+
+
+<div id="pengaturan" class="page hide">
+
+
+<h1>
+Pengaturan BO Master
+</h1>
+
+
+
+
+
+<div class="form-box">
+
+
+<h3>
+Tambah Akun ADM
+</h3>
+
+
+
+
+<input
+id="admUsername"
+placeholder="Username ADM">
+
+
+
+<input
+id="admPassword"
+type="password"
+placeholder="Password ADM">
+
+
+
+
+
+<button onclick="addAdmin()">
+
+Tambah ADM
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<div class="table-box">
+
+
+<h3>
+Daftar Akun ADM
+</h3>
+
+
+
+
+<table>
+
+
+
+<thead>
+
+<tr>
+
+<th>No</th>
+
+<th>Username</th>
+
+<th>Status</th>
+
+<th>Akses</th>
+
+<th>Action</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="adminList">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+
+</html>
